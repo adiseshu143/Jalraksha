@@ -81,7 +81,7 @@ def test_resolved_status_requires_resolution_note(auth_client, app):
     with app.app_context():
         report = WaterReport(
             reference_code='JR-RESOLVETEST',
-            category='Post-Cyclone Infrastructure Damage (Cracked mains, broken standposts)',
+            category='Pipeline & Infrastructure Damage (Cracked mains, broken standposts)',
             location_text='Cafeteria Water Tank',
             description='Overflow during noon.',
             observed_on=date.today(),
@@ -134,7 +134,7 @@ def test_dashboard_counts_match_database(auth_client, app):
         )
         r2 = WaterReport(
             reference_code='JR-DASH002',
-            category='Post-Cyclone Infrastructure Damage (Cracked mains, broken standposts)',
+            category='Pipeline & Infrastructure Damage (Cracked mains, broken standposts)',
             location_text='Hostel 2',
             description='Test overflow',
             observed_on=date.today(),

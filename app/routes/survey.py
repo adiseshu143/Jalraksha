@@ -3,7 +3,7 @@ from app.extensions import db
 from app.models import (
     SurveyResponse, REPORT_CATEGORIES,
     SURVEY_OBSERVED_CHOICES, SURVEY_AWARENESS_CHOICES, SURVEY_RAINWATER_CHOICES,
-    SURVEY_RWH_PIT_CHOICES, SURVEY_CYCLONE_IMPACT_CHOICES
+    SURVEY_RWH_PIT_CHOICES, SURVEY_INFRASTRUCTURE_IMPACT_CHOICES, SURVEY_CYCLONE_IMPACT_CHOICES
 )
 from app.forms import SurveyForm
 
@@ -11,7 +11,7 @@ survey_bp = Blueprint('survey', __name__)
 
 @survey_bp.route('/survey', methods=['GET', 'POST'])
 def take_survey():
-    """Anonymous community water conservation and climate resilience survey."""
+    """Anonymous community water conservation survey."""
     form = SurveyForm()
 
     if form.validate_on_submit():
@@ -32,8 +32,9 @@ def take_survey():
             flash("Invalid choice for rainwater harvesting pit question.", "danger")
             return render_template('survey.html', form=form)
 
-        if form.cyclone_impact.data not in SURVEY_CYCLONE_IMPACT_CHOICES:
-            flash("Invalid choice for cyclone impact question.", "danger")
+        impact_val = form.cyclone_impact.data
+        if impact_val not in SURVEY_INFRASTRUCTURE_IMPACT_CHOICES and impact_val not in SURVEY_CYCLONE_IMPACT_CHOICES:
+            flash("Invalid choice for infrastructure impact question.", "danger")
             return render_template('survey.html', form=form)
 
         # Sanitize categories: only keep valid ones
@@ -48,7 +49,7 @@ def take_survey():
             awareness_level=form.awareness_level.data,
             rainwater_harvesting=form.rainwater_harvesting.data,
             rwh_pit=form.rwh_pit.data,
-            cyclone_impact=form.cyclone_impact.data,
+            cyclone_impact=impact_val,
             suggestion=form.suggestion.data.strip() if form.suggestion.data else None
         )
         response.set_categories(selected_categories)

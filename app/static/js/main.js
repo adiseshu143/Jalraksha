@@ -1,5 +1,5 @@
 /**
- * JalaRaksha Vanilla JavaScript Client Helper
+ * JalRakshak Vanilla JavaScript Client Helper
  * Mobile navigation, clipboard copy, and flash dismissals.
  */
 

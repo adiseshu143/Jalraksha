@@ -48,7 +48,7 @@ def test_future_observed_date_rejected(client):
     """Test 5: Future observed date is rejected."""
     future_date = date.today() + timedelta(days=5)
     data = {
-        'category': 'Post-Cyclone Infrastructure Damage (Cracked mains, broken standposts)',
+        'category': 'Pipeline & Infrastructure Damage (Cracked mains, broken standposts)',
         'location_text': 'Hostel 1 Roof Tank',
         'observed_on': future_date.strftime('%Y-%m-%d'),
         'description': 'Future leak observation test.'

@@ -52,6 +52,15 @@
           <strong>{{ report.observed_on.strftime('%B %d, %Y') }}</strong>
         </div>
         <div>
+          <span style="color: var(--text-muted); display: block; font-size: 0.8rem;">Submitted By (Community User)</span>
+          {% if report.user_email %}
+            <span style="font-weight: 600; color: var(--teal-primary);">{{ report.user_email }}</span>
+            <span style="font-size: 0.8rem; color: var(--text-muted); margin-left: 0.35rem;">(UID: {{ report.user_id }})</span>
+          {% else %}
+            <span style="color: var(--text-muted); font-style: italic;">Anonymous / Guest Submission</span>
+          {% endif %}
+        </div>
+        <div>
           <span style="color: var(--text-muted); display: block; font-size: 0.8rem;">Submitted On</span>
           <span>{{ report.created_at.strftime('%Y-%m-%d %H:%M:%S UTC') }}</span>
         </div>

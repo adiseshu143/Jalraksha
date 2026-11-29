@@ -1,0 +1,222 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Community Account{% endblock %}
+
+{% block content %}
+<div class="form-container" style="max-width: 480px; margin: 2rem auto;">
+  <div style="text-align: center; margin-bottom: 2rem;">
+    <div style="display: inline-flex; align-items: center; justify-content: center; width: 54px; height: 54px; background: var(--teal-tint); border-radius: 50%; color: var(--teal-primary); margin-bottom: 1rem;">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+        <circle cx="8.5" cy="7" r="4"></circle>
+        <line x1="20" y1="8" x2="20" y2="14"></line>
+        <line x1="23" y1="11" x2="17" y2="11"></line>
+      </svg>
+    </div>
+    <h1 style="font-size: 1.75rem; font-weight: 800; color: var(--teal-deep); margin-bottom: 0.35rem;">
+      Create Account
+    </h1>
+    <p style="color: var(--text-secondary); font-size: 0.95rem;">
+      Join the JalRakshak community to report water wastage incidents and track repairs.
+    </p>
+  </div>
+
+  <div class="card">
+    <div id="auth-alert" style="display: none; padding: 0.75rem 1rem; border-radius: var(--radius-sm); margin-bottom: 1.25rem; font-size: 0.9rem;"></div>
+
+    {% if not firebase_configured %}
+    <div style="background-color: var(--status-review-bg); color: var(--status-review-text); border: 1px solid #FCD34D; border-radius: var(--radius-sm); padding: 0.85rem; margin-bottom: 1.5rem; font-size: 0.85rem; line-height: 1.45;">
+      <strong>Firebase Setup Notice:</strong>
+      <p style="margin: 0.35rem 0 0 0;">
+        Firebase credentials in <code>.env</code> must be provided to enable registration with Firebase.
+      </p>
+    </div>
+    {% endif %}
+
+    <!-- Google One-Click Sign Up -->
+    <button type="button" id="btn-google-signup" class="btn btn-secondary" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin-bottom: 1.25rem; padding: 0.75rem; font-weight: 600;">
+      <svg width="18" height="18" viewBox="0 0 24 24">
+        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.66v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.15z"/>
+        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.34 24 12 24z"/>
+        <path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/>
+        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.34 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/>
+      </svg>
+      Sign Up with Google
+    </button>
+
+    <div style="display: flex; align-items: center; margin-bottom: 1.25rem; text-align: center; color: var(--text-muted); font-size: 0.85rem;">
+      <span style="flex: 1; height: 1px; background: var(--border-color);"></span>
+      <span style="padding: 0 0.75rem;">or register with email</span>
+      <span style="flex: 1; height: 1px; background: var(--border-color);"></span>
+    </div>
+
+    <!-- Registration Form -->
+    <form id="email-register-form">
+      <div class="form-group">
+        <label for="reg-name" class="form-label">Full Name or Handle</label>
+        <input type="text" id="reg-name" class="form-control" placeholder="e.g., Campus Green Club, Ravi Kumar">
+      </div>
+
+      <div class="form-group">
+        <label for="reg-email" class="form-label">Email Address <span style="color: var(--status-rejected-text);">*</span></label>
+        <input type="email" id="reg-email" class="form-control" placeholder="name@example.com" required autocomplete="email">
+      </div>
+
+      <div class="form-group">
+        <label for="reg-password" class="form-label">Password <span style="color: var(--status-rejected-text);">*</span></label>
+        <input type="password" id="reg-password" class="form-control" placeholder="Create a password (min 6 characters)" required minlength="6" autocomplete="new-password">
+      </div>
+
+      <div class="form-group">
+        <label for="reg-confirm-password" class="form-label">Confirm Password <span style="color: var(--status-rejected-text);">*</span></label>
+        <input type="password" id="reg-confirm-password" class="form-control" placeholder="Confirm your password" required minlength="6" autocomplete="new-password">
+      </div>
+
+      <button type="submit" id="btn-email-register" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem; padding: 0.75rem; font-weight: 600;">
+        Create Account
+      </button>
+    </form>
+
+    <div style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-secondary);">
+      Already have an account?
+      <a href="{{ url_for('user.login', next=next) }}" style="font-weight: 600;">Sign In</a>
+    </div>
+  </div>
+</div>
+
+<!-- Firebase SDK Scripts -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+
+<script>
+  // Firebase Web Client Initialization
+  const firebaseConfig = {
+    apiKey: "{{ firebase_config.get('apiKey', '') }}",
+    authDomain: "{{ firebase_config.get('authDomain', '') }}",
+    projectId: "{{ firebase_config.get('projectId', '') }}",
+    storageBucket: "{{ firebase_config.get('storageBucket', '') }}",
+    messagingSenderId: "{{ firebase_config.get('messagingSenderId', '') }}",
+    appId: "{{ firebase_config.get('appId', '') }}",
+    measurementId: "{{ firebase_config.get('measurementId', '') }}"
+  };
+
+  const isConfigured = Boolean(firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('your-'));
+  let auth = null;
+
+  if (isConfigured) {
+    try {
+      if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
+      }
+      auth = firebase.auth();
+    } catch (e) {
+      console.warn("Firebase initialization failed:", e);
+    }
+  }
+
+  const alertBox = document.getElementById('auth-alert');
+  function showAlert(msg, isSuccess = false) {
+    alertBox.style.display = 'block';
+    alertBox.style.backgroundColor = isSuccess ? 'var(--status-resolved-bg)' : 'var(--status-rejected-bg)';
+    alertBox.style.color = isSuccess ? 'var(--status-resolved-text)' : 'var(--status-rejected-text)';
+    alertBox.style.border = isSuccess ? '1px solid #86EFAC' : '1px solid #FCA5A5';
+    alertBox.textContent = msg;
+  }
+
+  function handleFirebaseError(error, defaultMsg) {
+    console.error("Firebase Auth Error:", error);
+    if (error.code === 'auth/unauthorized-domain') {
+      return "Domain unauthorized: Firebase authorizes 'localhost' by default. Please access this app at http://localhost:5000 or add '127.0.0.1' in your Firebase Console (Authentication > Settings > Authorized domains).";
+    }
+    if (error.code === 'auth/operation-not-allowed') {
+      return "Sign-in method not enabled. Please enable Google or Email/Password in your Firebase Console (Authentication > Sign-in method).";
+    }
+    if (error.code === 'auth/email-already-in-use') {
+      return "This email is already registered. Please sign in instead.";
+    }
+    if (error.code === 'auth/weak-password') {
+      return "Password is too weak. Please use at least 6 characters.";
+    }
+    if (error.code === 'auth/popup-closed-by-user') {
+      return "Sign-up popup was closed before completing.";
+    }
+    return error.message || defaultMsg;
+  }
+
+  async function completeSessionLogin(idToken, uid, email, displayName) {
+    showAlert("Registration successful! Logging you in...", true);
+    try {
+      const response = await fetch("{{ url_for('user.session_login') }}", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          idToken: idToken,
+          uid: uid,
+          email: email,
+          displayName: displayName,
+          next: "{{ next }}"
+        })
+      });
+
+      const res = await response.json();
+      if (res.success) {
+        window.location.href = res.redirect_url || "{{ url_for('user.my_reports') }}";
+      } else {
+        showAlert(res.error || "Failed to establish user session.");
+      }
+    } catch (err) {
+      showAlert("Network error during session sign in: " + err.message);
+    }
+  }
+
+  // Google Sign Up
+  document.getElementById('btn-google-signup').addEventListener('click', async () => {
+    if (!auth) {
+      showAlert("Firebase credentials are not yet configured in .env.");
+      return;
+    }
+    const provider = new firebase.auth.GoogleAuthProvider();
+    try {
+      const result = await auth.signInWithPopup(provider);
+      const user = result.user;
+      const idToken = await user.getIdToken();
+      await completeSessionLogin(idToken, user.uid, user.email, user.displayName);
+    } catch (error) {
+      showAlert(handleFirebaseError(error, "Google registration failed."));
+    }
+  });
+
+  // Email & Password Registration
+  document.getElementById('email-register-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = document.getElementById('reg-name').value.trim();
+    const email = document.getElementById('reg-email').value.trim();
+    const password = document.getElementById('reg-password').value;
+    const confirmPassword = document.getElementById('reg-confirm-password').value;
+
+    if (password !== confirmPassword) {
+      showAlert("Passwords do not match. Please verify.");
+      return;
+    }
+
+    if (!auth) {
+      showAlert("Firebase credentials are not yet configured in .env. Please update .env with your Firebase API keys.");
+      return;
+    }
+
+    try {
+      const userCredential = await auth.createUserWithEmailAndPassword(email, password);
+      const user = userCredential.user;
+      if (name) {
+        await user.updateProfile({ displayName: name });
+      }
+      const idToken = await user.getIdToken();
+      await completeSessionLogin(idToken, user.uid, user.email, name || user.email);
+    } catch (error) {
+      showAlert(handleFirebaseError(error, "Failed to register account."));
+    }
+  });
+</script>
+{% endblock %}

@@ -1,7 +1,10 @@
 from datetime import datetime, timezone
-from flask import Blueprint, render_template, redirect, url_for, flash, request
+from flask import (
+    Blueprint, render_template, redirect, url_for,
+    flash, request, session, current_app
+)
 from app.extensions import db
-from app.models import WaterReport, ReportStatusHistory
+from app.models import WaterReport, ReportStatusHistory, CommunityUser
 from app.forms import ReportForm, TrackReportForm
 from app.utils import generate_reference_code, save_uploaded_photo
 
@@ -10,6 +13,11 @@ reports_bp = Blueprint('reports', __name__)
 @reports_bp.route('/report', methods=['GET', 'POST'])
 def new_report():
     """Submit a new water-wastage report."""
+    # Check if user authentication is required
+    if current_app.config.get('REQUIRE_USER_AUTH', True) and not session.get('user_id'):
+        flash("Please sign in with your community account (Firebase) to submit a water wastage report.", "info")
+        return redirect(url_for('user.login', next=url_for('reports.new_report')))
+
     form = ReportForm()
 
     if form.validate_on_submit():
@@ -23,6 +31,15 @@ def new_report():
         # Generate unique secure random reference code
         reference_code = generate_reference_code()
 
+        # Link to authenticated community user if signed in
+        user_id = session.get('user_id')
+        user_email = session.get('user_email')
+        community_user_id = None
+        if user_id:
+            comm_user = CommunityUser.query.filter_by(firebase_uid=user_id).first()
+            if comm_user:
+                community_user_id = comm_user.id
+
         report = WaterReport(
             reference_code=reference_code,
             category=form.category.data,
@@ -32,7 +49,10 @@ def new_report():
             image_filename=photo_filename,
             status='Submitted',
             public_update='Report received and queued for review.',
-            internal_note=None
+            internal_note=None,
+            user_id=user_id,
+            user_email=user_email,
+            community_user_id=community_user_id
         )
         db.session.add(report)
         db.session.flush()  # assign report.id
@@ -69,7 +89,7 @@ def track_report(reference_code=None):
     """
     Public report status tracking.
     Enforces privacy by displaying only broad location, category, status, and public updates.
-    Never exposes internal notes, descriptions, or private image paths.
+    Never exposes internal notes, descriptions, personal user identities, or private image paths.
     """
     form = TrackReportForm()
     searched = False

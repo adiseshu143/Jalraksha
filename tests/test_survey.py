@@ -8,7 +8,7 @@ def test_valid_survey_submission(client, app):
         'observed_wastage': 'Yes',
         'observed_categories': [
             'Everyday Leak / Wastage (Taps, Pipes, Tanks)',
-            'Post-Cyclone Infrastructure Damage (Cracked mains, broken standposts)'
+            'Pipeline & Infrastructure Damage (Cracked mains, broken standposts)'
         ],
         'awareness_level': 'Moderate',
         'rainwater_harvesting': 'Yes',
@@ -30,7 +30,7 @@ def test_valid_survey_submission(client, app):
         assert saved.cyclone_impact == 'Minor leaks'
         categories = saved.get_categories()
         assert 'Everyday Leak / Wastage (Taps, Pipes, Tanks)' in categories
-        assert 'Post-Cyclone Infrastructure Damage (Cracked mains, broken standposts)' in categories
+        assert 'Pipeline & Infrastructure Damage (Cracked mains, broken standposts)' in categories
 
 
 def test_invalid_survey_choice_rejected(client, app):

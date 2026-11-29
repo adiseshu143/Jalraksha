@@ -38,6 +38,11 @@
       <a href="{{ url_for('reports.track_report', reference_code=reference_code) }}" class="btn btn-primary" id="btn-track-now">
         Check Report Status Now
       </a>
+      {% if session.get('user_id') %}
+        <a href="{{ url_for('user.my_reports') }}" class="btn btn-secondary">
+          View in My Reports
+        </a>
+      {% endif %}
       <a href="{{ url_for('public.index') }}" class="btn btn-secondary">
         Return to Home
       </a>

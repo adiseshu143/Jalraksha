@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="JalaRaksha: Community Water Conservation and Wastage Reporting System. Document local water issues and learn practical conservation steps.">
-  <title>{% block title %}Community Water Conservation{% endblock %} — JalaRaksha</title>
+  <meta name="description" content="JalRakshak: Community Water Conservation and Wastage Reporting System. Document local water issues and learn practical conservation steps.">
+  <title>{% block title %}Community Water Conservation{% endblock %} — JalRakshak</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
@@ -19,7 +19,7 @@
           <path d="M16 12C16 12 11 18 11 21C11 23.7614 13.2386 26 16 26C18.7614 26 21 23.7614 21 21C21 18 16 12 16 12Z" fill="#67E8F9" opacity="0.6"/>
           <path d="M16 25C13.5 25 12 21 12 21" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
         </svg>
-        <span>JalaRaksha</span>
+        <span>JalRakshak</span>
       </a>
 
       <button class="mobile-nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
@@ -32,8 +32,24 @@
           <li><a href="{{ url_for('reports.new_report') }}" class="nav-link {% if request.endpoint == 'reports.new_report' %}active{% endif %}">Report Wastage</a></li>
           <li><a href="{{ url_for('reports.track_report') }}" class="nav-link {% if 'reports.track' in (request.endpoint or '') %}active{% endif %}">Track Status</a></li>
           <li><a href="{{ url_for('public.awareness') }}" class="nav-link {% if request.endpoint == 'public.awareness' %}active{% endif %}">Conservation Tips</a></li>
-          <li><a href="{{ url_for('survey.take_survey') }}" class="nav-link {% if 'survey' in (request.endpoint or '') %}active{% endif %}">Community Survey</a></li>
+          <li><a href="{{ url_for('survey.take_survey') }}" class="nav-link {% if 'survey' in (request.endpoint or '') %}active{% endif %}">Survey</a></li>
+
+          <!-- User / Admin Actions -->
+          <li class="nav-divider" aria-hidden="true"></li>
           
+          {% if session.get('user_id') %}
+            <li><a href="{{ url_for('user.my_reports') }}" class="nav-link {% if 'user.my_reports' in (request.endpoint or '') %}active{% endif %}" style="font-weight: 600;">My Reports</a></li>
+            <li class="nav-user-item">
+              <span class="user-badge" title="Authenticated with Firebase">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 4px; vertical-align: middle;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                {{ session.get('user_name') or session.get('user_email') }}
+              </span>
+              <a href="{{ url_for('user.logout') }}" class="btn btn-sm btn-secondary" style="padding: 0.25rem 0.55rem; font-size: 0.8rem;">Sign Out</a>
+            </li>
+          {% elif not current_user.is_authenticated %}
+            <li><a href="{{ url_for('user.login') }}" class="btn btn-sm btn-outline-primary" style="white-space: nowrap;">Sign In</a></li>
+          {% endif %}
+
           {% if current_user.is_authenticated %}
             <li><a href="{{ url_for('admin.dashboard') }}" class="nav-link nav-admin-link">Dashboard</a></li>
             <li><a href="{{ url_for('admin.reports_list') }}" class="nav-link">Reports</a></li>
@@ -41,11 +57,11 @@
             <li>
               <form action="{{ url_for('admin.logout') }}" method="POST" style="display:inline;">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
-                <button type="submit" class="btn btn-sm btn-secondary" style="margin-left:0.5rem;">Sign Out</button>
+                <button type="submit" class="btn btn-sm btn-secondary" style="margin-left:0.35rem; padding: 0.25rem 0.55rem; font-size: 0.8rem;">Admin Sign Out</button>
               </form>
             </li>
           {% else %}
-            <li><a href="{{ url_for('admin.login') }}" class="nav-link nav-admin-link">Admin Portal</a></li>
+            <li><a href="{{ url_for('admin.login') }}" class="nav-link nav-admin-link" style="white-space: nowrap;">Admin Portal</a></li>
           {% endif %}
         </ul>
       </nav>
@@ -79,9 +95,9 @@
     <div class="container">
       <div class="footer-inner">
         <div>
-          <div class="footer-brand">JalaRaksha</div>
-          <p style="max-width: 420px; margin-top: 0.35rem; line-height: 1.5;">
-            A student-led computer science community service initiative dedicated to documenting visible water wastage, fostering local awareness, and encouraging responsible stewardship.
+          <div class="footer-brand">JalRakshak</div>
+          <p style="max-width: 420px; margin-top: 0.35rem; line-height: 1.5; color: var(--text-secondary); font-size: 0.9rem;">
+            A community-driven water conservation and wastage reporting platform dedicated to preventing clean water loss, tracking repairs, and promoting sustainable water practices.
           </p>
         </div>
         <div>
@@ -89,8 +105,20 @@
           <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.35rem;">
             <li><a href="{{ url_for('reports.new_report') }}">Submit Wastage Report</a></li>
             <li><a href="{{ url_for('reports.track_report') }}">Track Report by Reference Code</a></li>
-            <li><a href="{{ url_for('public.awareness') }}">Practical Conservation Measures</a></li>
-            <li><a href="{{ url_for('survey.take_survey') }}">Anonymous Community Survey</a></li>
+            <li><a href="{{ url_for('public.awareness') }}">Water Conservation Measures</a></li>
+            <li><a href="{{ url_for('survey.take_survey') }}">Community Water Survey</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong style="color: var(--text-primary); display: block; margin-bottom: 0.5rem;">Community Portal</strong>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.35rem;">
+            {% if session.get('user_id') %}
+              <li><a href="{{ url_for('user.my_reports') }}">My Submitted Reports</a></li>
+              <li><a href="{{ url_for('user.logout') }}">Sign Out</a></li>
+            {% else %}
+              <li><a href="{{ url_for('user.login') }}">User Sign In (Firebase)</a></li>
+              <li><a href="{{ url_for('user.register') }}">Create Community Account</a></li>
+            {% endif %}
           </ul>
         </div>
         <div>
@@ -104,8 +132,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>Educational prototype developed for college fieldwork demonstration. Real observations require on-site verification.</p>
-        <p style="margin-top: 0.25rem;">&copy; {{ current_year }} JalaRaksha Project Team.</p>
+        <p>&copy; {{ current_year }} JalRakshak — Community Water Conservation & Wastage Reporting Platform.</p>
       </div>
     </div>
   </footer>

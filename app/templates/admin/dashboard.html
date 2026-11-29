@@ -54,21 +54,21 @@
   </div>
 </div>
 
-<!-- Climate Resilience & Emergency Triage Overview -->
+<!-- Emergency Triage Overview -->
 <div class="card" style="margin-bottom: 2rem; border-left: 5px solid #EF4444; background: linear-gradient(180deg, #FFFDFD 0%, #FFFFFF 100%);">
   <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.25rem;">
     <div>
       <h2 class="card-title" style="margin-bottom: 0.25rem; display: flex; align-items: center; gap: 0.5rem;">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-        Priority Triage: Post-Cyclone Damage vs. Routine Wastage
+        Priority Triage: Urgent Damage vs. Routine Wastage
       </h2>
       <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0;">
-        Distinguish high-risk post-storm hazards from ongoing drought conservation leaks for rapid resource allocation.
+        Distinguish high-priority pipeline ruptures and contamination hazards from routine leak repairs for efficient maintenance allocation.
       </p>
     </div>
     <div style="display: flex; gap: 0.5rem;">
       <span class="badge" style="background-color: #FEE2E2; color: #991B1B; font-weight: 700; padding: 0.4rem 0.75rem; border-radius: 999px;">
-        {{ triage_summary.emergency_count }} Emergency Issue{{ 's' if triage_summary.emergency_count != 1 else '' }}
+        {{ triage_summary.emergency_count }} Critical Issue{{ 's' if triage_summary.emergency_count != 1 else '' }}
       </span>
       <span class="badge" style="background-color: var(--teal-tint); color: var(--teal-deep); font-weight: 700; padding: 0.4rem 0.75rem; border-radius: 999px;">
         {{ triage_summary.routine_count }} Routine Preservation
@@ -84,12 +84,12 @@
           High-Level Triage Distribution
         </h3>
         <div class="bar-chart">
-          <!-- Emergency Post-Cyclone -->
+          <!-- Critical Issues -->
           <div class="bar-item">
             <div class="bar-header">
               <span style="display: flex; align-items: center; gap: 0.4rem; font-weight: 600; color: #DC2626;">
                 <span style="width: 10px; height: 10px; background-color: #DC2626; border-radius: 50%; display: inline-block;"></span>
-                Post-Cyclone Damage & Contamination (Urgent Triage)
+                Critical Damage & Contamination (Urgent Triage)
               </span>
               <strong>{{ triage_summary.emergency_count }} ({{ triage_summary.emergency_pct }}%)</strong>
             </div>
@@ -98,12 +98,12 @@
             </div>
           </div>
 
-          <!-- Routine Wastage & Drought -->
+          <!-- Routine Wastage -->
           <div class="bar-item">
             <div class="bar-header">
               <span style="display: flex; align-items: center; gap: 0.4rem; font-weight: 600; color: var(--teal-deep);">
                 <span style="width: 10px; height: 10px; background-color: var(--teal-primary); border-radius: 50%; display: inline-block;"></span>
-                Routine Leaks & Drought Preservation
+                Routine Leaks & Wastage
               </span>
               <strong>{{ triage_summary.routine_count }} ({{ triage_summary.routine_pct }}%)</strong>
             </div>
@@ -137,10 +137,10 @@
         </strong>
         <ul style="padding-left: 1.2rem; margin: 0; color: var(--text-secondary);">
           <li style="margin-bottom: 0.35rem;">
-            <strong style="color: #DC2626;">Emergency First:</strong> Post-cyclone water mains ruptures and runoff contamination pose immediate health risks; inspect and dispatch maintenance priority tickets immediately.
+            <strong style="color: #DC2626;">Critical First:</strong> Water main ruptures and contamination pose immediate health and safety hazards; dispatch repair teams immediately.
           </li>
           <li>
-            <strong style="color: var(--teal-deep);">Drought Reserves:</strong> Everyday leaks must be grouped and repaired sequentially to minimize water volume depletion during hot spells.
+            <strong style="color: var(--teal-deep);">Routine Leaks:</strong> Dripping taps, faulty cisterns, and minor joint leaks should be repaired sequentially to stop ongoing water volume loss.
           </li>
         </ul>
       </div>

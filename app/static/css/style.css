@@ -1,5 +1,5 @@
 /* ==========================================================================
-   JalaRaksha Design System
+   JalRakshak Design System
    Color Palette, Typography, Utilities & Components
    ========================================================================== */
 
@@ -50,7 +50,7 @@
   --radius-full: 9999px;
   
   --font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --container-max: 1140px;
+  --container-max: 1220px;
 }
 
 /* Base Reset & Box Sizing */
@@ -122,16 +122,19 @@ img {
   align-items: center;
   justify-content: space-between;
   height: 4.25rem;
+  gap: 1rem;
 }
 
 .brand-link {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
   font-size: 1.35rem;
   font-weight: 700;
   color: var(--teal-deep);
   text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .brand-link:hover {
   text-decoration: none;
@@ -139,25 +142,31 @@ img {
 }
 
 .brand-logo-icon {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   color: var(--teal-primary);
+  flex-shrink: 0;
 }
 
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 0.4rem;
   list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-wrap: nowrap;
 }
 
 .nav-link {
   font-weight: 500;
-  font-size: 0.95rem;
+  font-size: 0.885rem;
   color: var(--text-secondary);
-  padding: 0.4rem 0.6rem;
+  padding: 0.38rem 0.65rem;
   border-radius: var(--radius-sm);
   transition: all 0.15s ease;
+  white-space: nowrap;
+  display: inline-block;
 }
 .nav-link:hover {
   color: var(--teal-primary);
@@ -170,15 +179,49 @@ img {
   background-color: var(--teal-light);
 }
 
+.nav-divider {
+  width: 1px;
+  height: 1.4rem;
+  background-color: var(--border-color);
+  margin: 0 0.35rem;
+  list-style: none;
+}
+
+.nav-user-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+.btn-outline-primary {
+  border: 1.5px solid var(--teal-primary);
+  color: var(--teal-primary);
+  background: transparent;
+  font-weight: 600;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  transition: all 0.15s ease;
+}
+.btn-outline-primary:hover {
+  background: var(--teal-primary);
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
 .nav-admin-link {
   background-color: var(--bg-subtle);
   border: 1px solid var(--border-color);
-  padding: 0.4rem 0.85rem;
-  border-radius: var(--radius-md);
-  font-size: 0.9rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
 }
 .nav-admin-link:hover {
   background-color: #E2E8F0;
+  color: var(--text-primary);
   text-decoration: none;
 }
 
@@ -775,8 +818,25 @@ textarea.form-control {
   color: var(--text-muted);
 }
 
+/* Community User Badge */
+.user-badge {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--teal-tint);
+  color: var(--teal-deep);
+  border: 1px solid var(--teal-light);
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-full);
+  font-size: 0.825rem;
+  font-weight: 600;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* Responsive Media Queries */
-@media (max-width: 840px) {
+@media (max-width: 992px) {
   .hero-title {
     font-size: 1.85rem;
   }
@@ -802,6 +862,9 @@ textarea.form-control {
   }
   .nav-menu.is-open {
     display: flex;
+  }
+  .nav-divider {
+    display: none;
   }
   .code-text {
     font-size: 1.5rem;

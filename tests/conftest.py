@@ -1,7 +1,7 @@
 import pytest
 from app import create_app
 from app.extensions import db
-from app.models import AdminUser, WaterReport, SurveyResponse
+from app.models import AdminUser, WaterReport, SurveyResponse, CommunityUser, ReportStatusHistory
 from config import TestingConfig
 
 @pytest.fixture
@@ -14,6 +14,7 @@ def app():
         yield app
         db.session.remove()
         db.drop_all()
+        db.engine.dispose()
 
 
 @pytest.fixture
@@ -36,6 +37,8 @@ def admin_user(app):
         admin.set_password('AdminSecret123!')
         db.session.add(admin)
         db.session.commit()
+        db.session.refresh(admin)
+        db.session.expunge(admin)
         return admin
 
 
@@ -46,4 +49,14 @@ def auth_client(client, admin_user):
         'username': 'testadmin',
         'password': 'AdminSecret123!'
     }, follow_redirects=True)
+    return client
+
+
+@pytest.fixture
+def community_client(client, app):
+    """Client with an authenticated Firebase community member session."""
+    with client.session_transaction() as sess:
+        sess['user_id'] = 'firebase-test-uid-123'
+        sess['user_email'] = 'testuser@example.com'
+        sess['user_name'] = 'Test Citizen'
     return client

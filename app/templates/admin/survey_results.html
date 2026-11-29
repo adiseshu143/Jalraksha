@@ -121,11 +121,11 @@
       </div>
     </div>
 
-    <!-- Cyclone Arnab Infrastructure Impact Distribution -->
+    <!-- Infrastructure Impact Distribution -->
     <div class="card">
-      <h2 class="card-title">6. Cyclone Arnab Infrastructure Impact</h2>
+      <h2 class="card-title">6. Local Water Infrastructure Impact</h2>
       <div class="bar-chart">
-        {% for choice, count in cyclone_impact_dist.items() %}
+        {% for choice, count in (infrastructure_impact_dist or cyclone_impact_dist).items() %}
           {% set pct = ((count / total_count) * 100)|round|int if total_count > 0 else 0 %}
           {% set is_severe = choice in ['Major pipe bursts', 'Water contamination'] %}
           <div class="bar-item">

@@ -1,12 +1,11 @@
-# JalaRaksha (जल रक्षा)
+# JalRakshak (जल रक्षक)
 ### Community Water Conservation & Wastage Reporting System
-*A Computer Science Community Service Project (CSP)*
 
 ---
 
 ## 1. Project Overview
 
-**JalaRaksha** ("Water Protection") is a lightweight, responsive, and privacy-focused local web application designed to support genuine community fieldwork, campus water audits, and conservation awareness campaigns.
+**JalRakshak** ("Water Guardian / Protection") is a lightweight, responsive, and privacy-focused web application designed to support community water conservation, leak reporting, and awareness.
 
 ### Key Capabilities
 - **Water Wastage Reporting:** Community members can document visible leaks, overflowing tanks, broken standposts, or excessive water use without creating an account.
@@ -61,12 +60,26 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### Step 5: Configure Environment Variables
+### Step 5: Configure Environment Variables & Firebase Authentication
 Copy the example environment file to `.env`:
 ```powershell
 Copy-Item .env.example .env
 ```
-*(The application includes safe local development fallbacks, but you can set a custom `SECRET_KEY` in `.env` if desired.)*
+
+#### Community User Firebase Authentication
+Community users authenticate via **Firebase Authentication** (Email/Password & Google Sign-In) to submit damage reports and manage their submitted reports. Open `.env` and fill in your Firebase Web App credentials:
+
+```ini
+FIREBASE_API_KEY=AIzaSy...
+FIREBASE_AUTH_DOMAIN=your-project.firebaseapp.com
+FIREBASE_PROJECT_ID=your-project
+FIREBASE_STORAGE_BUCKET=your-project.appspot.com
+FIREBASE_MESSAGING_SENDER_ID=1234567890
+FIREBASE_APP_ID=1:1234567890:web:...
+REQUIRE_USER_AUTH=True
+```
+
+*(Note: If testing locally before adding Firebase keys, a "Quick Local Dev / Offline Test Sign-In" option is provided directly on the sign-in page so you can test report submission without delay.)*
 
 ### Step 6: Initialize the SQLite Database
 ```powershell

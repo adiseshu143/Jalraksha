@@ -7,11 +7,18 @@ from app.extensions import db, login_manager
 # Allowed Categories & Statuses
 REPORT_CATEGORIES = [
     'Everyday Leak / Wastage (Taps, Pipes, Tanks)',
-    'Post-Cyclone Infrastructure Damage (Cracked mains, broken standposts)',
-    'Contaminated Public Water Source (Post-storm runoff)',
+    'Pipeline & Infrastructure Damage (Cracked mains, broken standposts)',
+    'Contaminated Public Water Source (Turbid runoff, bad odor, backflow)',
     'Unnecessary Water Use / Negligence',
     'Other'
 ]
+
+LEGACY_CATEGORIES = [
+    'Post-Cyclone Infrastructure Damage (Cracked mains, broken standposts)',
+    'Contaminated Public Water Source (Post-storm runoff)'
+]
+
+ALL_VALID_REPORT_CATEGORIES = REPORT_CATEGORIES + LEGACY_CATEGORIES
 
 REPORT_STATUSES = [
     'Submitted',
@@ -25,12 +32,13 @@ SURVEY_OBSERVED_CHOICES = ['Yes', 'No', 'Not sure']
 SURVEY_AWARENESS_CHOICES = ['Low', 'Moderate', 'High']
 SURVEY_RAINWATER_CHOICES = ['Yes', 'No', 'Not sure']
 SURVEY_RWH_PIT_CHOICES = ['Yes', 'No', "Don't Know"]
-SURVEY_CYCLONE_IMPACT_CHOICES = [
+SURVEY_INFRASTRUCTURE_IMPACT_CHOICES = [
     'No damage',
     'Minor leaks',
     'Major pipe bursts',
     'Water contamination'
 ]
+SURVEY_CYCLONE_IMPACT_CHOICES = SURVEY_INFRASTRUCTURE_IMPACT_CHOICES
 
 
 class AdminUser(UserMixin, db.Model):
@@ -61,6 +69,27 @@ def load_user(user_id):
     return db.session.get(AdminUser, int(user_id))
 
 
+class CommunityUser(db.Model):
+    """
+    Community member authenticated via Firebase.
+    Stores basic profile synced from Firebase Authentication tokens.
+    """
+    __tablename__ = 'community_users'
+
+    id = db.Column(db.Integer, primary_key=True)
+    firebase_uid = db.Column(db.String(128), unique=True, nullable=False, index=True)
+    email = db.Column(db.String(120), nullable=True, index=True)
+    display_name = db.Column(db.String(120), nullable=True)
+    created_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc), nullable=False)
+    last_login_at = db.Column(db.DateTime, nullable=True)
+
+    # Linked reports submitted by this user
+    reports = db.relationship('WaterReport', backref='reporter', lazy='dynamic')
+
+    def __repr__(self):
+        return f"<CommunityUser {self.email or self.firebase_uid}>"
+
+
 class WaterReport(db.Model):
     """Water wastage incident report submitted by community members."""
     __tablename__ = 'water_reports'
@@ -79,6 +108,11 @@ class WaterReport(db.Model):
     status = db.Column(db.String(32), default='Submitted', nullable=False, index=True)
     public_update = db.Column(db.Text, nullable=True)
     internal_note = db.Column(db.Text, nullable=True)
+
+    # Authenticated community member association (from Firebase Auth)
+    user_id = db.Column(db.String(128), nullable=True, index=True)  # Firebase UID
+    user_email = db.Column(db.String(128), nullable=True)
+    community_user_id = db.Column(db.Integer, db.ForeignKey('community_users.id'), nullable=True)
     
     created_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc), nullable=False, index=True)
     updated_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc), onupdate=lambda: datetime.now(timezone.utc), nullable=False)
@@ -126,6 +160,14 @@ class SurveyResponse(db.Model):
     rainwater_harvesting = db.Column(db.String(16), nullable=False)
     rwh_pit = db.Column(db.String(32), nullable=True)
     cyclone_impact = db.Column(db.String(64), nullable=True)
+
+    @property
+    def infrastructure_impact(self):
+        return self.cyclone_impact
+
+    @infrastructure_impact.setter
+    def infrastructure_impact(self, val):
+        self.cyclone_impact = val
     suggestion = db.Column(db.String(500), nullable=True)
     submitted_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc), nullable=False, index=True)
 

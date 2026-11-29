@@ -7,7 +7,7 @@ from config import Config
 from app.extensions import db, login_manager, csrf
 
 def create_app(config_class=Config):
-    """Application factory for JalaRaksha."""
+    """Application factory for JalRakshak."""
     app = Flask(__name__, instance_relative_config=True)
     app.config.from_object(config_class)
 
@@ -22,18 +22,32 @@ def create_app(config_class=Config):
     login_manager.init_app(app)
     csrf.init_app(app)
 
+    # Ensure all models are registered with SQLAlchemy metadata
+    from app import models
+
     # Register blueprints
-    from app.routes import public_bp, reports_bp, survey_bp, admin_bp
+    from app.routes import public_bp, reports_bp, survey_bp, admin_bp, user_bp
+    from app.routes.user import session_login
     app.register_blueprint(public_bp)
     app.register_blueprint(reports_bp)
     app.register_blueprint(survey_bp)
     app.register_blueprint(admin_bp)
+    app.register_blueprint(user_bp)
+
+    # Exempt AJAX session-login endpoint from CSRF for seamless Firebase client auth
+    csrf.exempt(session_login)
 
     # Context processors
     @app.context_processor
     def inject_global_vars():
+        fb_cfg = app.config.get('FIREBASE_CONFIG') or {}
+        api_key = (fb_cfg.get('apiKey') or '').strip()
+        is_configured = bool(api_key and not api_key.startswith('your-') and not api_key.startswith('change-'))
         return {
-            'current_year': datetime.now(timezone.utc).year
+            'current_year': datetime.now(timezone.utc).year,
+            'firebase_config': fb_cfg,
+            'firebase_configured': is_configured,
+            'require_user_auth': app.config.get('REQUIRE_USER_AUTH', True)
         }
 
     # Custom Error Handlers
@@ -124,22 +138,22 @@ def register_cli_commands(app):
                 },
                 {
                     'reference_code': 'JR-DEMO0002B',
-                    'category': 'Post-Cyclone Infrastructure Damage (Cracked mains, broken standposts)',
+                    'category': 'Pipeline & Infrastructure Damage (Cracked mains, broken standposts)',
                     'location_text': 'Hostel 3 Main Water Line Junction',
-                    'description': '[DEMO TEST RECORD] Broken distribution pipe sheared by fallen cyclone tree branch.',
+                    'description': '[DEMO TEST RECORD] Broken distribution pipe sheared by high line pressure.',
                     'observed_on': date.today() - timedelta(days=5),
                     'status': 'Resolved',
-                    'public_update': 'Emergency coupling installed and pressurized line cleared on Oct 28.',
-                    'internal_note': 'Verified outcome on-site with campus disaster maintenance team.'
+                    'public_update': 'Emergency coupling installed and pressurized line cleared.',
+                    'internal_note': 'Verified outcome on-site with campus maintenance team.'
                 },
                 {
                     'reference_code': 'JR-DEMO0003C',
-                    'category': 'Contaminated Public Water Source (Post-storm runoff)',
+                    'category': 'Contaminated Public Water Source (Turbid runoff, bad odor, backflow)',
                     'location_text': 'Main Campus Sports Ground Standpost',
-                    'description': '[DEMO TEST RECORD] Turbid runoff backflow detected after Cyclone Arnab downpour.',
+                    'description': '[DEMO TEST RECORD] Turbid runoff and sediment backflow detected at drinking outlet.',
                     'observed_on': date.today() - timedelta(days=1),
                     'status': 'Submitted',
-                    'public_update': 'Report received and queued for immediate emergency triage.',
+                    'public_update': 'Report received and queued for immediate inspection.',
                     'internal_note': 'Tagged for water quality sample testing.'
                 }
             ]
@@ -177,22 +191,22 @@ def register_cli_commands(app):
                 {
                     'area_label': 'Campus Academic Zone',
                     'observed_wastage': 'Yes',
-                    'categories': ['Everyday Leak / Wastage (Taps, Pipes, Tanks)', 'Post-Cyclone Infrastructure Damage (Cracked mains, broken standposts)'],
+                    'categories': ['Everyday Leak / Wastage (Taps, Pipes, Tanks)', 'Pipeline & Infrastructure Damage (Cracked mains, broken standposts)'],
                     'awareness_level': 'Moderate',
                     'rainwater_harvesting': 'Yes',
                     'rwh_pit': 'Yes',
                     'cyclone_impact': 'Minor leaks',
-                    'suggestion': 'Convert cyclone rooftop runoff into percolation recharge pits.'
+                    'suggestion': 'Convert rooftop runoff into groundwater recharge percolation pits.'
                 },
                 {
                     'area_label': 'Hostel Complex',
                     'observed_wastage': 'Yes',
-                    'categories': ['Contaminated Public Water Source (Post-storm runoff)'],
+                    'categories': ['Contaminated Public Water Source (Turbid runoff, bad odor, backflow)'],
                     'awareness_level': 'High',
                     'rainwater_harvesting': 'Not sure',
                     'rwh_pit': 'No',
                     'cyclone_impact': 'Major pipe bursts',
-                    'suggestion': 'Automated shutoff valves when pipe pressure drops after storms.'
+                    'suggestion': 'Automated shutoff valves when pipe pressure drops.'
                 },
                 {
                     'area_label': 'Staff Quarters',
@@ -202,7 +216,7 @@ def register_cli_commands(app):
                     'rainwater_harvesting': 'No',
                     'rwh_pit': "Don't Know",
                     'cyclone_impact': 'No damage',
-                    'suggestion': 'Community water testing kits for post-storm runoff.'
+                    'suggestion': 'Community water testing kits for local water quality.'
                 }
             ]
 

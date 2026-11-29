@@ -124,7 +124,7 @@
         {% endfor %}
       </div>
 
-      <!-- Question 6: Cyclone Arnab Infrastructure Impact -->
+      <!-- Question 6: Infrastructure Impact -->
       <div class="form-group">
         <label for="{{ form.cyclone_impact.id }}" class="form-label">
           {{ form.cyclone_impact.label.text }} <span style="color: var(--status-rejected-text);">*</span>
@@ -140,7 +140,7 @@
         <label for="{{ form.suggestion.id }}" class="form-label">
           {{ form.suggestion.label.text }}
         </label>
-        {{ form.suggestion(class="form-control" + (" is-invalid" if form.suggestion.errors else ""), rows="3", placeholder="Share your suggestions for improving water conservation or disaster resilience...") }}
+        {{ form.suggestion(class="form-control" + (" is-invalid" if form.suggestion.errors else ""), rows="3", placeholder="Share your suggestions for improving local water conservation and leak prevention...") }}
         <span class="form-help">{{ form.suggestion.description }}</span>
         {% for err in form.suggestion.errors %}
           <div class="form-error">{{ err }}</div>

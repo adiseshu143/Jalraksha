@@ -9,7 +9,7 @@ from wtforms.validators import DataRequired, Length, Optional, ValidationError
 from app.models import (
     REPORT_CATEGORIES, REPORT_STATUSES,
     SURVEY_OBSERVED_CHOICES, SURVEY_AWARENESS_CHOICES, SURVEY_RAINWATER_CHOICES,
-    SURVEY_RWH_PIT_CHOICES, SURVEY_CYCLONE_IMPACT_CHOICES
+    SURVEY_RWH_PIT_CHOICES, SURVEY_INFRASTRUCTURE_IMPACT_CHOICES, SURVEY_CYCLONE_IMPACT_CHOICES
 )
 
 class MultiCheckboxField(SelectMultipleField):
@@ -168,12 +168,16 @@ class SurveyForm(FlaskForm):
         validators=[DataRequired(message="Please indicate whether your residence or campus has an RWH pit.")]
     )
     cyclone_impact = SelectField(
-        '6. How was your local water infrastructure affected by the recent Cyclone Arnab?',
-        choices=[('', '-- Select Impact Level --')] + [(c, c) for c in SURVEY_CYCLONE_IMPACT_CHOICES],
-        validators=[DataRequired(message="Please select how infrastructure was affected by Cyclone Arnab.")]
+        '6. What type of water supply or infrastructure issues have you observed in your locality?',
+        choices=[('', '-- Select Impact Level --')] + [(c, c) for c in SURVEY_INFRASTRUCTURE_IMPACT_CHOICES],
+        validators=[DataRequired(message="Please select the infrastructure condition observed.")]
     )
+
+    @property
+    def infrastructure_impact(self):
+        return self.cyclone_impact
     suggestion = TextAreaField(
-        '7. Any suggestion or comment regarding local water conservation or cyclone resilience? (Optional)',
+        '7. Any suggestions or comments regarding local water conservation? (Optional)',
         validators=[Optional(), Length(max=500, message="Suggestion cannot exceed 500 characters.")],
         description="Keep comments respectful and privacy-conscious (max 500 characters)."
     )

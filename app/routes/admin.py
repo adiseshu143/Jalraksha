@@ -92,8 +92,10 @@ def dashboard():
 
     total_surveys = SurveyResponse.query.count()
 
-    # Climate Resilience Triage Grouping
+    # Priority Triage Grouping
     emergency_categories = [
+        'Pipeline & Infrastructure Damage (Cracked mains, broken standposts)',
+        'Contaminated Public Water Source (Turbid runoff, bad odor, backflow)',
         'Post-Cyclone Infrastructure Damage (Cracked mains, broken standposts)',
         'Contaminated Public Water Source (Post-storm runoff)'
     ]
@@ -278,7 +280,7 @@ def export_reports_csv():
     return Response(
         csv_data,
         mimetype="text/csv",
-        headers={"Content-Disposition": "attachment; filename=jalaraksha_reports_export.csv"}
+        headers={"Content-Disposition": "attachment; filename=jalrakshak_reports_export.csv"}
     )
 
 
@@ -297,7 +299,7 @@ def survey_results():
     rainwater_dist = {k: 0 for k in SURVEY_RAINWATER_CHOICES}
     # Distribution of functional RWH pits
     rwh_pit_dist = {k: 0 for k in SURVEY_RWH_PIT_CHOICES}
-    # Distribution of Cyclone Arnab infrastructure impact
+    # Distribution of local water infrastructure impact
     cyclone_impact_dist = {k: 0 for k in SURVEY_CYCLONE_IMPACT_CHOICES}
     # Category occurrences
     category_counts = {k: 0 for k in REPORT_CATEGORIES}
@@ -334,6 +336,7 @@ def survey_results():
         awareness_dist=awareness_dist,
         rainwater_dist=rainwater_dist,
         rwh_pit_dist=rwh_pit_dist,
+        infrastructure_impact_dist=cyclone_impact_dist,
         cyclone_impact_dist=cyclone_impact_dist,
         category_counts=category_counts,
         suggestions=suggestions

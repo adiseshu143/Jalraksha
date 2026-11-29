@@ -1,33 +1,33 @@
 {% extends 'base.html' %}
 
-{% block title %}Home — Community Water Protection{% endblock %}
+{% block title %}Home — Community Water Conservation Platform{% endblock %}
 
 {% block content %}
 <!-- Hero Section -->
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-tag">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-    Grassroots Climate Resilience Platform
+    Community Water Conservation Platform
   </div>
-  <h1 class="hero-title" id="hero-title">JalaRaksha</h1>
-  <div class="hero-tagline">“Drought Preservation. Post-Cyclone Triage. Community Defense.”</div>
+  <h1 class="hero-title" id="hero-title">JalRakshak</h1>
+  <div class="hero-tagline">“Report Water Wastage. Track Repairs. Preserve Clean Water.”</div>
   <p class="hero-description">
-    Trapped between El Niño droughts and Cyclone Arnab's floods, JalaRaksha is our community's decentralized defense system. Report post-storm infrastructure damage for rapid triage, crowdsource leak detection to save our drought reserves, and help map our neighborhood's rainwater harvesting capacity.
+    JalRakshak empowers communities to prevent water wastage and safeguard local water resources. Easily report visible pipeline leaks, overflowing storage tanks, and broken public taps, monitor real-time repair status with a private tracking code, and learn practical water conservation methods for homes and institutions.
   </p>
   <div class="hero-actions">
     <a href="{{ url_for('reports.new_report') }}" class="btn btn-primary" id="cta-report">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-      Report Damage / Wastage
+      Report Water Wastage
     </a>
     <a href="{{ url_for('reports.track_report') }}" class="btn btn-secondary" id="cta-track">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
       Track Report Status
     </a>
     <a href="{{ url_for('public.awareness') }}" class="btn btn-secondary" id="cta-awareness">
-      Climate Resilience Guide
+      Conservation Tips
     </a>
     <a href="{{ url_for('survey.take_survey') }}" class="btn btn-secondary" id="cta-survey">
-      Map Local RWH Capacity
+      Community Survey
     </a>
   </div>
 </section>
@@ -75,7 +75,7 @@
 <!-- Project Features Overview -->
 <section style="margin-bottom: 2.5rem;" aria-labelledby="features-heading">
   <h2 id="features-heading" style="font-size: 1.35rem; font-weight: 700; color: var(--teal-deep); margin-bottom: 1.25rem;">
-    How JalaRaksha Works
+    How JalRakshak Works
   </h2>
   <div class="grid-3">
     <div class="card">
@@ -84,7 +84,7 @@
       </div>
       <h3 class="card-title">1. Observe & Report</h3>
       <p style="color: var(--text-secondary); font-size: 0.95rem;">
-        Notice a leaking pipe, dripping public valve, or overflowing storage tank? Record it with broad location details. No registration required.
+        Notice a leaking pipe, dripping public valve, or overflowing storage tank? Record it with broad location details and an optional photo.
       </p>
     </div>
 
@@ -94,7 +94,7 @@
       </div>
       <h3 class="card-title">2. Track with Reference Code</h3>
       <p style="color: var(--text-secondary); font-size: 0.95rem;">
-        Every submission generates a private, unique reference code (e.g., <code>JR-K7B4N9X2QW</code>). Check status updates without compromising your privacy.
+        Every submission generates a private, unique reference code (e.g., <code>JR-K7B4N9X2QW</code>). Check status updates without compromising personal privacy.
       </p>
     </div>
 
@@ -104,7 +104,7 @@
       </div>
       <h3 class="card-title">3. Verified Resolution</h3>
       <p style="color: var(--text-secondary); font-size: 0.95rem;">
-        Administrators and student volunteers review reports, coordinate maintenance, and publish verified updates. No false impact metrics.
+        Maintenance supervisors review reports, coordinate repair dispatches, and publish verified updates directly to the tracking timeline.
       </p>
     </div>
   </div>
@@ -118,7 +118,7 @@
         Help Assess Local Water Awareness
       </h2>
       <p style="color: var(--text-secondary); max-width: 620px;">
-        Take our quick 2-minute anonymous survey. Your answers help document real community conditions, conservation awareness, and rainwater harvesting practices.
+        Take our quick 2-minute anonymous survey. Your answers help document local water conditions, conservation awareness, and rainwater harvesting practices.
       </p>
     </div>
     <div>
