@@ -9,17 +9,22 @@ class Config:
     SECRET_KEY = os.environ.get('SECRET_KEY', 'dev-secret-key-jalaraksha-local-only')
     
     # Instance path for SQLite DB and private uploads
-    INSTANCE_PATH = BASE_DIR / 'instance'
-    
+    # In serverless environments like Vercel, the root project folder is read-only.
+    # /tmp is the only writable directory on Vercel and AWS Lambda.
+    IS_SERVERLESS = bool(os.environ.get('VERCEL') or os.environ.get('AWS_LAMBDA_FUNCTION_NAME'))
+    if IS_SERVERLESS:
+        INSTANCE_PATH = Path('/tmp/instance')
+        UPLOAD_FOLDER = Path('/tmp/uploads')
+    else:
+        INSTANCE_PATH = BASE_DIR / 'instance'
+        UPLOAD_FOLDER = INSTANCE_PATH / 'uploads'
+
     # Database
     SQLALCHEMY_DATABASE_URI = os.environ.get(
         'DATABASE_URL',
-        f"sqlite:///{INSTANCE_PATH / 'jalaraksha.db'}"
+        f"sqlite:///{ (INSTANCE_PATH / 'jalaraksha.db').as_posix() }"
     )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
-    
-    # Uploads (Private, outside static/)
-    UPLOAD_FOLDER = INSTANCE_PATH / 'uploads'
     MAX_CONTENT_LENGTH = 3 * 1024 * 1024  # 3 MB limit
     ALLOWED_EXTENSIONS = {'jpg', 'jpeg', 'png', 'webp'}
     

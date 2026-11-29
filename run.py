@@ -10,6 +10,14 @@ app = create_app()
 # Auto-initialize SQLite database tables on startup if not yet created
 with app.app_context():
     db.create_all()
+    from app.models import AdminUser
+    if not AdminUser.query.first():
+        default_user = os.environ.get('DEFAULT_ADMIN_USER', 'admin')
+        default_pass = os.environ.get('DEFAULT_ADMIN_PASSWORD', 'Admin@12345')
+        admin = AdminUser(username=default_user)
+        admin.set_password(default_pass)
+        db.session.add(admin)
+        db.session.commit()
 
 if __name__ == '__main__':
     debug_mode = os.environ.get('DEBUG', 'True').lower() in ('true', '1', 't')
