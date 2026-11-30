@@ -4,25 +4,45 @@ from pathlib import Path
 # Base directory of the application
 BASE_DIR = Path(__file__).resolve().parent
 
+def _resolve_storage_paths(base_dir: Path):
+    """
+    Resolve instance and uploads directory paths.
+    In serverless environments (Vercel, AWS Lambda) the root project directory is read-only.
+    We test write permissions and automatically use /tmp if read-only.
+    """
+    is_serverless = bool(
+        os.environ.get('VERCEL')
+        or os.environ.get('VERCEL_ENV')
+        or os.environ.get('AWS_LAMBDA_FUNCTION_NAME')
+        or os.environ.get('LAMBDA_TASK_ROOT')
+    )
+    if is_serverless:
+        return Path('/tmp/instance'), Path('/tmp/uploads')
+
+    try:
+        candidate = base_dir / 'instance'
+        candidate.mkdir(parents=True, exist_ok=True)
+        test_file = candidate / '.write_probe'
+        test_file.touch()
+        test_file.unlink(missing_ok=True)
+        return candidate, candidate / 'uploads'
+    except (OSError, PermissionError):
+        return Path('/tmp/instance'), Path('/tmp/uploads')
+
+_STORAGE_INSTANCE, _STORAGE_UPLOADS = _resolve_storage_paths(BASE_DIR)
+
 class Config:
     """Base application configuration."""
     SECRET_KEY = os.environ.get('SECRET_KEY', 'dev-secret-key-jalaraksha-local-only')
     
     # Instance path for SQLite DB and private uploads
-    # In serverless environments like Vercel, the root project folder is read-only.
-    # /tmp is the only writable directory on Vercel and AWS Lambda.
-    IS_SERVERLESS = bool(os.environ.get('VERCEL') or os.environ.get('AWS_LAMBDA_FUNCTION_NAME'))
-    if IS_SERVERLESS:
-        INSTANCE_PATH = Path('/tmp/instance')
-        UPLOAD_FOLDER = Path('/tmp/uploads')
-    else:
-        INSTANCE_PATH = BASE_DIR / 'instance'
-        UPLOAD_FOLDER = INSTANCE_PATH / 'uploads'
+    INSTANCE_PATH = _STORAGE_INSTANCE
+    UPLOAD_FOLDER = _STORAGE_UPLOADS
 
     # Database
     SQLALCHEMY_DATABASE_URI = os.environ.get(
         'DATABASE_URL',
-        f"sqlite:///{ (INSTANCE_PATH / 'jalaraksha.db').as_posix() }"
+        f"sqlite:///{ (_STORAGE_INSTANCE / 'jalaraksha.db').as_posix() }"
     )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     MAX_CONTENT_LENGTH = 3 * 1024 * 1024  # 3 MB limit
